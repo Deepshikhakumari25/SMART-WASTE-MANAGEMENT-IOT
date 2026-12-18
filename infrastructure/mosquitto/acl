@@ -1,0 +1,20 @@
+# Topic ACL for the authenticated SmartWaste broker profile.
+# Used together with mosquitto.secure.conf; see README.md in this directory.
+#
+# Accounts are created with setup_auth.ps1 (passwords never appear here):
+#   smartwaste-backend     - backend subscriber (and live-test publisher)
+#   smartwaste-simulator   - software simulator publisher
+#   <BIN_ID>               - one account per physical device, e.g. BIN101
+
+user smartwaste-backend
+topic readwrite smartwaste/bin/+/data
+topic readwrite smartwaste/bin/+/alert
+
+user smartwaste-simulator
+topic write smartwaste/bin/+/data
+topic write smartwaste/bin/+/alert
+
+# Physical nodes: the MQTT username must equal the bin id configured on the
+# device, so it can only publish to its own bin's topics.
+pattern write smartwaste/bin/%u/data
+pattern write smartwaste/bin/%u/alert

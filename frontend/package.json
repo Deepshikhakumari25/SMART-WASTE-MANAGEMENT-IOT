@@ -1,0 +1,44 @@
+{
+  "name": "smart-waste-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "React dashboard for the Smart Waste Management & Bin Level Detection System",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "powershell -NoProfile -ExecutionPolicy Bypass -File e2e/support/run-e2e.ps1",
+    "test:e2e:headed": "powershell -NoProfile -ExecutionPolicy Bypass -File e2e/support/run-e2e.ps1 -PlaywrightArgs \"--headed\"",
+    "screenshots": "powershell -NoProfile -ExecutionPolicy Bypass -File e2e/support/run-e2e.ps1 -PlaywrightArgs \"e2e/screenshots.spec.ts\",\"--project=app\""
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

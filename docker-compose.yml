@@ -1,0 +1,44 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: smartwaste-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - smartwaste_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    shm_size: 128mb
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: smartwaste-mosquitto
+    restart: unless-stopped
+    command: mosquitto -c /mosquitto/config/${MOSQUITTO_CONF:-mosquitto.conf}
+    ports:
+      - "127.0.0.1:${MQTT_PORT:-1883}:1883"
+    volumes:
+      - ./infrastructure/mosquitto:/mosquitto/config:ro
+      - smartwaste_mosquitto_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 1883 || exit 1"]
+      interval: 10s
+      timeout: 8s
+      retries: 6
+      start_period: 5s
+
+volumes:
+  smartwaste_pgdata:
+    name: smartwaste_pgdata
+  smartwaste_mosquitto_data:
+    name: smartwaste_mosquitto_data

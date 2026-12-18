@@ -1,0 +1,82 @@
+{
+  "name": "collection_and_reset",
+  "description": "Simulated collection round: two bins fill past ALMOST_FULL / CRITICAL to around 94 % and 86 %, are emptied to single digits, and the backend detects the drop, records a collection and resolves the fill alerts. 60 s.",
+  "default_interval_seconds": 1.5,
+  "bins": [
+    {
+      "bin_id": "BIN001",
+      "location": "Central Market - North Gate",
+      "latitude": 12.9762,
+      "longitude": 77.5929,
+      "installation_date": "2026-01-15",
+      "bin_depth_cm": 40.0,
+      "sensor_min_cm": 2.0,
+      "sensor_max_cm": 45.0,
+      "noise_cm": 0.2,
+      "phases": [
+        {"duration_seconds": 24, "fill_percentage": 78.0, "end_fill_percentage": 94.0, "note": "Fills through ALMOST_FULL into CRITICAL"},
+        {"duration_seconds": 36, "fill_percentage": 6.0, "end_fill_percentage": 18.0, "note": "Emptied at 24 s; backend detects the confirmed drop after the median window confirms it"}
+      ]
+    },
+    {
+      "bin_id": "BIN002",
+      "location": "City Library - East Wing",
+      "latitude": 12.9698,
+      "longitude": 77.6010,
+      "installation_date": "2026-01-15",
+      "bin_depth_cm": 45.0,
+      "sensor_min_cm": 2.0,
+      "sensor_max_cm": 50.0,
+      "noise_cm": 0.2,
+      "phases": [
+        {"duration_seconds": 24, "fill_percentage": 68.0, "end_fill_percentage": 86.0, "note": "Crosses into ALMOST_FULL"},
+        {"duration_seconds": 36, "fill_percentage": 10.0, "end_fill_percentage": 24.0, "note": "Emptied at 24 s"}
+      ]
+    },
+    {
+      "bin_id": "BIN003",
+      "location": "Riverside Park - Pavilion",
+      "latitude": 12.9611,
+      "longitude": 77.5886,
+      "installation_date": "2026-01-20",
+      "bin_depth_cm": 50.0,
+      "sensor_min_cm": 2.0,
+      "sensor_max_cm": 55.0,
+      "noise_cm": 0.2,
+      "phases": [
+        {"duration_seconds": 30, "fill_percentage": 25.0, "end_fill_percentage": 34.0},
+        {"duration_seconds": 30, "fill_percentage": 34.0, "end_fill_percentage": 42.0}
+      ]
+    },
+    {
+      "bin_id": "BIN004",
+      "location": "Metro Station - Concourse",
+      "latitude": 12.9784,
+      "longitude": 77.5996,
+      "installation_date": "2026-01-20",
+      "bin_depth_cm": 35.0,
+      "sensor_min_cm": 2.0,
+      "sensor_max_cm": 40.0,
+      "noise_cm": 0.2,
+      "phases": [
+        {"duration_seconds": 30, "fill_percentage": 50.0, "end_fill_percentage": 58.0},
+        {"duration_seconds": 30, "fill_percentage": 58.0, "end_fill_percentage": 66.0}
+      ]
+    },
+    {
+      "bin_id": "BIN005",
+      "location": "Tech Park - Block C",
+      "latitude": 12.9850,
+      "longitude": 77.6050,
+      "installation_date": "2026-02-01",
+      "bin_depth_cm": 40.0,
+      "sensor_min_cm": 2.0,
+      "sensor_max_cm": 45.0,
+      "noise_cm": 0.2,
+      "phases": [
+        {"duration_seconds": 30, "fill_percentage": 14.0, "end_fill_percentage": 22.0},
+        {"duration_seconds": 30, "fill_percentage": 22.0, "end_fill_percentage": 30.0}
+      ]
+    }
+  ]
+}

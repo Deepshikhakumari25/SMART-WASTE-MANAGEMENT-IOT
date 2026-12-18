@@ -1,0 +1,47 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+firmware/esp32/include/config.h
+infrastructure/mosquitto/passwd
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+backend/.venv/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and runtime artefacts
+*.log
+logs/
+.run/
+tmp/
+.pids/
+backend/.run/
+frontend/.run/
+
+# Test artefacts
+test-artifacts/
+test-results/
+playwright-report/

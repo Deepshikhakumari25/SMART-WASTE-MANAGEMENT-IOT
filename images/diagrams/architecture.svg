@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="796" viewBox="0 0 1240 796" role="img" aria-labelledby="archTitle archDesc" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title id="archTitle">Smart Waste Management &amp; Bin Level Detection System — Architecture</title>
+  <desc id="archDesc">HC-SR04 and ESP32 or the Python simulator publish MQTT telemetry and advisory alerts to Mosquitto. The FastAPI backend subscribes, runs the ingestion pipeline, alert state machine, offline monitor and analytics, and stores state in PostgreSQL. The React dashboard polls the REST API.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .title { font-size: 24px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .box-title { font-size: 15.5px; font-weight: 700; fill: #0f172a; }
+      .sub-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 12px; fill: #334155; }
+      .small { font-size: 10.8px; fill: #64748b; }
+      .note-ok { font-size: 11px; font-weight: 600; fill: #047857; }
+      .note-warn { font-size: 11px; font-weight: 600; fill: #b45309; }
+      .edge-label { font-size: 11.5px; fill: #475569; font-weight: 600; }
+      .edge-sub { font-size: 10.8px; fill: #64748b; }
+      .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 11.3px; fill: #1e293b; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1240" height="796" fill="#f8fafc"/>
+  <text x="620" y="38" text-anchor="middle" class="title">Smart Waste Management &amp; Bin Level Detection System — Architecture</text>
+  <text x="620" y="62" text-anchor="middle" class="subtitle">HC-SR04 → ESP32 → Wi-Fi → MQTT (Mosquitto) → FastAPI → PostgreSQL → React dashboard</text>
+
+  <!-- ===== Row A: sources ===== -->
+  <!-- ESP32 node (reference firmware) -->
+  <rect x="80" y="92" width="480" height="106" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="7 5" filter="url(#shadow)"/>
+  <text x="100" y="118" class="box-title">ESP32 + HC-SR04 bin node</text>
+  <text x="100" y="139" class="body">5-sample median echo → distance → server-matched fill formula &amp; bands</text>
+  <text x="100" y="157" class="body">Publishes JSON telemetry every 5 s + advisory threshold/sensor alerts</text>
+  <text x="100" y="181" class="note-warn">Reference firmware — statically reviewed only, not compiled, flashed or hardware-validated</text>
+
+  <!-- Simulator -->
+  <rect x="680" y="92" width="480" height="106" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="700" y="118" class="box-title">Python simulator + history generator</text>
+  <text x="700" y="139" class="body">Same payload schemas and MQTT topics as the physical node</text>
+  <text x="700" y="157" class="body">6 replayable scenarios · 72 h sawtooth history (725 readings)</text>
+  <text x="700" y="181" class="note-ok">Verified telemetry source for all live system tests</text>
+
+  <!-- Arrows sources -> broker -->
+  <path d="M 320 198 V 230 H 470 V 260" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowAmber)"/>
+  <text x="392" y="221" text-anchor="middle" class="edge-label">Wi-Fi (2.4 GHz) · MQTT</text>
+  <path d="M 920 198 V 230 H 830 V 260" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="884" y="221" text-anchor="middle" class="edge-label">MQTT publish (paho)</text>
+
+  <!-- ===== Row B: broker ===== -->
+  <rect x="290" y="264" width="660" height="86" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="620" y="288" text-anchor="middle" class="box-title">Eclipse Mosquitto 2 — MQTT broker (Docker)</text>
+  <text x="620" y="310" text-anchor="middle" class="mono">smartwaste/bin/{bin_id}/data&#160;&#160;→&#160;&#160;telemetry payload</text>
+  <text x="620" y="327" text-anchor="middle" class="mono">smartwaste/bin/{bin_id}/alert&#160;&#160;→&#160;&#160;advisory device alerts</text>
+  <text x="620" y="343" text-anchor="middle" class="small">127.0.0.1:1883 · anonymous access for local development only · no TLS in this setup</text>
+
+  <!-- Broker -> backend -->
+  <path d="M 600 350 V 398" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="612" y="380" class="edge-label">subscribes wildcards smartwaste/bin/+/data and smartwaste/bin/+/alert</text>
+
+  <!-- ===== Row C: backend ===== -->
+  <rect x="70" y="400" width="790" height="214" rx="14" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="88" y="424" class="box-title">FastAPI backend (uvicorn · single process, lifespan-started workers)</text>
+
+  <!-- A: subscriber -->
+  <rect x="86" y="436" width="214" height="94" rx="9" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="193" y="458" text-anchor="middle" class="sub-title">MQTT subscriber</text>
+  <text x="193" y="478" text-anchor="middle" class="body">paho-mqtt network loop</text>
+  <text x="193" y="495" text-anchor="middle" class="body">auto-reconnect + re-subscribe</text>
+  <text x="193" y="512" text-anchor="middle" class="body">metrics for /api/health</text>
+
+  <!-- B: ingestion -->
+  <rect x="322" y="436" width="282" height="94" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+  <text x="463" y="458" text-anchor="middle" class="sub-title">Ingestion pipeline</text>
+  <text x="463" y="478" text-anchor="middle" class="body">validate · topic match · future guard</text>
+  <text x="463" y="495" text-anchor="middle" class="body">dedupe · server fill · median filter (5)</text>
+  <text x="463" y="512" text-anchor="middle" class="body">drop ≥25 pp → collection detected</text>
+
+  <!-- C: alerts/state -->
+  <rect x="622" y="436" width="222" height="94" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="1.3"/>
+  <text x="733" y="458" text-anchor="middle" class="sub-title">Alert &amp; state services</text>
+  <text x="733" y="478" text-anchor="middle" class="body">alert state machine</text>
+  <text x="733" y="495" text-anchor="middle" class="body">offline monitor (30 s timeout)</text>
+  <text x="733" y="512" text-anchor="middle" class="body">manual collection reset</text>
+
+  <!-- tiny arrows inside backend -->
+  <path d="M 302 483 H 320" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M 606 483 H 620" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Analytics strip -->
+  <rect x="86" y="540" width="758" height="58" rx="9" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.3"/>
+  <text x="100" y="561" class="sub-title">Analytics (pandas / numpy)</text>
+  <text x="100" y="580" class="body">overview · fill trends · waste estimate · bin comparison · robust linear regression time-to-full (not machine learning)</text>
+
+  <!-- PostgreSQL -->
+  <rect x="915" y="438" width="245" height="124" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="1037" y="464" text-anchor="middle" class="box-title">PostgreSQL 17 (Docker)</text>
+  <text x="1037" y="486" text-anchor="middle" class="mono">bins · bin_readings</text>
+  <text x="1037" y="502" text-anchor="middle" class="mono">alerts · collection_records</text>
+  <text x="1037" y="521" text-anchor="middle" class="small">SQLAlchemy 2 · Alembic migration 0001</text>
+  <text x="1037" y="537" text-anchor="middle" class="small">pg8000 driver · 127.0.0.1:5432</text>
+
+  <!-- Backend <-> PostgreSQL -->
+  <path d="M 860 490 H 913" fill="none" stroke="#475569" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="887" y="480" text-anchor="middle" class="small">SQL</text>
+  <text x="887" y="504" text-anchor="middle" class="small">pg8000</text>
+
+  <!-- Backend <-> dashboard -->
+  <path d="M 580 614 V 666" fill="none" stroke="#475569" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="592" y="636" class="edge-label">REST /api · HTTP polling (default every 5 s, configurable / Paused)</text>
+  <text x="592" y="651" class="edge-sub">Vite dev/preview server proxies /api → VITE_API_PROXY_TARGET</text>
+
+  <!-- ===== Row D: dashboard ===== -->
+  <rect x="240" y="668" width="680" height="96" rx="12" fill="#ffffff" stroke="#0891b2" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="580" y="692" text-anchor="middle" class="box-title">React dashboard — React 19 · TypeScript · Vite 8 · React Router 7 · Recharts · Leaflet</text>
+  <text x="580" y="713" text-anchor="middle" class="body">Overview · All Bins · Bin Detail · Live Monitoring · Alerts · Analytics · Smart City Map · Settings</text>
+  <text x="580" y="731" text-anchor="middle" class="body">Loading / empty / error states · simulation-mode badge · manual refresh · responsive layout</text>
+  <text x="580" y="749" text-anchor="middle" class="small">Live updates are polled over HTTP (not WebSockets/SSE); polling pauses when the browser tab is hidden</text>
+
+  <!-- Legend -->
+  <line x1="86" y1="782" x2="122" y2="782" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="132" y="786" class="small">Verified data flow</text>
+  <line x1="256" y1="782" x2="292" y2="782" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowAmber)"/>
+  <text x="302" y="786" class="small">Firmware path: designed to match the verified payloads; not hardware-validated</text>
+  <text x="1160" y="786" text-anchor="end" class="small">See docs/architecture/architecture.md</text>
+</svg>
