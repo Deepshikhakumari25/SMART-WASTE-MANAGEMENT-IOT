@@ -45,3 +45,7 @@ frontend/.run/
 test-artifacts/
 test-results/
 playwright-report/
+
+# Wokwi ESP32 project
+firmware/wokwi/include/config.h
+firmware/wokwi/.pio/

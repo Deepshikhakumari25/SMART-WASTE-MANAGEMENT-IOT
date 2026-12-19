@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Smart Waste Management & Bin Level Detection System",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -140,
+      "left": -320,
+      "attrs": { "distance": "35" }
+    },
+    { "type": "wokwi-resistor", "id": "r1", "top": 40, "left": -150, "rotate": 90, "attrs": { "value": "1000" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 120, "left": -150, "rotate": 90, "attrs": { "value": "2000" } },
+    { "type": "wokwi-text", "id": "label1", "top": -200, "left": -330, "attrs": { "text": "HC-SR04 (5V) + 1k/2k ECHO divider" } },
+    { "type": "wokwi-text", "id": "label2", "top": 210, "left": -330, "attrs": { "text": "TRIG=GPIO5  ECHO=GPIO18 (via divider)" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [] ],
+    [ "ultrasonic1:GND", "esp:GND.1", "black", [] ],
+    [ "ultrasonic1:TRIG", "esp:5", "violet", [] ],
+    [ "ultrasonic1:ECHO", "r1:1", "green", [] ],
+    [ "r1:2", "esp:18", "green", [] ],
+    [ "r1:2", "r2:1", "green", [] ],
+    [ "r2:2", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

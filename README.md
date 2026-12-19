@@ -84,6 +84,20 @@ detection, collection detection, planning and analytics methodology.
 | Dashboard | React 19, TypeScript, Vite 8, React Router 7, Recharts, Leaflet/OSM | `frontend/` |
 | Tests | pytest (backend, simulator, system, MQTT security), Vitest + Testing Library, Playwright + Edge | `backend/tests/`, `tests/`, `frontend/src/test/`, `frontend/e2e/` |
 
+### Simulation levels
+
+| Level | What it is | Where |
+| --- | --- | --- |
+| A. Python software simulation | Five bins, six scenarios and a 72-hour history generator publishing the device wire format. Fully tested here. | `simulator/` |
+| B. Wokwi virtual hardware | ESP32 DevKit + HC-SR04 circuit with real firmware logic (median filter, fill formula, MQTT) on Wokwi's virtual Wi-Fi. Compiled and run in the online simulator on 2026-12-19. | `firmware/wokwi/` |
+| C. Physical ESP32 hardware | The same firmware on a real board and sensor. | `firmware/esp32/` |
+
+Levels A and B are exercised in this repository (B in the Wokwi online
+simulator); level C has **not** been validated on hardware. Wokwi does not prove
+sensor accuracy, power behaviour or enclosure survival. See
+[`firmware/wokwi/README.md`](firmware/wokwi/README.md) for the circuit, GPIO
+mapping, launch instructions and MQTT options.
+
 ## MQTT data flow
 
 ```
@@ -160,6 +174,28 @@ All 12 captures (login, registration, dashboard, bins, bin detail, alerts, map,
 planning, route detail, schedules, fleet, mobile dashboard) are in
 [`docs/screenshots/phase-4/`](docs/screenshots/phase-4/).
 
+## Wokwi Simulation Gallery
+
+Virtual-hardware runs in the Wokwi online simulator (ESP32 DevKit C V4 +
+HC-SR04). This is **not** physical hardware validation.
+
+| Wokwi simulation (circuit + serial) | Dashboard with the Wokwi-generated reading |
+| --- | --- |
+| ![Wokwi simulation](docs/screenshots/wokwi/wokwi-simulation.png) | ![Dashboard](docs/screenshots/wokwi/wokwi-dashboard.png) |
+
+| Configured distance | Published fill | Band |
+| --- | --- | --- |
+| 35 cm | 11.72 % | NORMAL |
+| 18 cm | 54.68 % | MONITOR |
+| 7 cm | 82.33 % | ALMOST_FULL |
+| 3 cm | 92.68 % | CRITICAL |
+| 50 cm | error event | OUT_OF_RANGE |
+| 600 cm | error event | NO_ECHO |
+
+The full chain was verified once with a Wokwi-generated reading:
+Wokwi → public MQTT broker → hardened bridge → local Mosquitto → isolated
+backend → PostgreSQL → React dashboard.
+
 ## Technology stack
 
 - **Backend:** Python 3.14, FastAPI 0.168, SQLAlchemy 2.0.43, Alembic 1.20,
@@ -205,6 +241,7 @@ backend/                 FastAPI app, SQLAlchemy models, Alembic migrations, pyt
 frontend/                React + Vite + TypeScript dashboard, Vitest tests, Playwright E2E
 simulator/               MQTT scenario simulator, scenarios/, history generator, README
 firmware/esp32/          ESP32/HC-SR04 PlatformIO firmware (unverified on hardware)
+firmware/wokwi/          Wokwi ESP32 + HC-SR04 virtual hardware project (diagram, sketch)
 infrastructure/          Mosquitto configs, ACL, auth setup script
 tests/simulator/         Simulator unit/integration tests
 tests/system/            Live full-stack end-to-end pytest suite
@@ -298,7 +335,7 @@ Recorded results are in [`docs/testing/test_results.md`](docs/testing/test_resul
 cd backend
 .\.venv\Scripts\python.exe -m pytest tests -o addopts="" -q -p no:cacheprovider -p no:warnings
 
-# Simulator: 65 tests (from repo root)
+# Simulator: 104 tests (from repo root)
 backend\.venv\Scripts\python.exe -m pytest tests\simulator -q -p no:cacheprovider
 
 # Frontend: 102 tests + production build
@@ -313,7 +350,7 @@ backend\.venv\Scripts\python.exe -m pytest tests\system -o addopts="" -q -p no:c
 npm run test:e2e
 ```
 
-Latest recorded results: backend **530 passed**, simulator **65 passed**,
+Latest recorded results: backend **530 passed**, simulator **104 passed**,
 frontend **102 passed**, browser E2E **35 passed**, live system **8 passed**
 (frontend typecheck and production build successful). The Playwright suite uses
 its own disposable `smartwaste_e2e` database and ports 8012/5181; see
@@ -372,6 +409,7 @@ its own disposable `smartwaste_e2e` database and ports 8012/5181; see
 - [Simulator README](simulator/README.md) · [Mosquitto README](infrastructure/mosquitto/README.md) · [Firmware README](firmware/esp32/README.md)
 - [Backend README](backend/README.md) · [Frontend README](frontend/README.md)
 - [Final implementation report](reports/final_implementation_report.md)
+- Finalization: [audit](docs/finalization/final-audit.md) · [test report](docs/finalization/final-test-report.md) · [completion report](docs/finalization/FINAL_COMPLETION_REPORT.md)
 
 ## License
 

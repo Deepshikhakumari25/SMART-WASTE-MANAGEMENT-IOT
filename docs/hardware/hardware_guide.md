@@ -9,6 +9,41 @@
 > is covered by automated tests and simulation (see
 > [`docs/testing/sensor_validation.md`](../testing/sensor_validation.md)).
 
+## Simulation levels
+
+| Level | What it is | Status |
+| --- | --- | --- |
+| A. Python software simulation | `simulator/bin_simulator.py` + history generator, five bins, six scenarios. | Implemented and tested. |
+| B. Wokwi virtual hardware | ESP32 DevKit + HC-SR04 circuit with the real firmware logic on Wokwi's virtual Wi-Fi. | Compiled and run in the Wokwi online simulator (2026-12-19); not physical hardware. |
+| C. Physical ESP32 hardware | `firmware/esp32/` on a real board and sensor. | **Pending** - no hardware/toolchain was available. |
+
+Wokwi validates firmware logic and wiring, not sensor accuracy, power,
+enclosure or real-world behaviour. Only level C can validate those.
+
+## Wokwi virtual hardware simulation (Level B)
+
+Project folder: [`firmware/wokwi/`](../firmware/wokwi/README.md) (diagram.json,
+PlatformIO project, sketch, Wokwi config).
+
+- **Circuit:** ESP32 DevKit C V4, HC-SR04, 1 kΩ/2 kΩ ECHO divider.
+- **GPIO mapping:** HC-SR04 VCC → `5V`, GND → `GND`, TRIG → `GPIO5`,
+  ECHO → divider → `GPIO18` (5 V → ≈3.33 V; the ESP32 is not 5 V tolerant).
+- **Sketch behaviour:** up to five HC-SR04 samples with a median filter, the
+  backend fill formula (clamped 0–100), the same bands, NTP timestamps, the same
+  MQTT topics/payloads (`smartwaste/bin/{bin_id}/data` and `/alert`), reconnects,
+  and `NO_ECHO`/`OUT_OF_RANGE` error events with null measurements.
+- **Network:** `Wokwi-GUEST` (open virtual network). The free public gateway
+  reaches the internet but **not** this computer; local broker access needs
+  Wokwi's paid Private IoT Gateway (then `host.wokwi.internal`). The free
+  alternative is a public broker plus `simulator/wokwi_mqtt_bridge.py`, which
+  relays only `smartwaste/bin/...` topics to the local broker - the local broker
+  is never exposed.
+- **Verified here:** compilation and execution in the Wokwi online simulator,
+  the distance sweep across all four bands, `OUT_OF_RANGE`/`NO_ECHO` error
+  events, MQTT publication and the chain into the isolated backend and
+  dashboard (see `firmware/wokwi/README.md`). Physical hardware remains
+  unverified.
+
 ## 1. How the node measures a bin
 
 1. The ESP32 triggers the HC-SR04 for a short 10 µs pulse and measures the echo

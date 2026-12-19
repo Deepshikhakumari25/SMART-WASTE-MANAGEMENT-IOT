@@ -15,7 +15,7 @@ These supersede the earlier baseline figures in the sections below.
 | Suite | Result |
 | --- | --- |
 | Backend pytest (unit + API + integration + live MQTT + MQTT security) | **530 passed** (137.26 s) |
-| Simulator pytest | **65 passed** (6.08 s) |
+| Simulator pytest (incl. Wokwi project/bridge checks) | **104 passed** (6.05 s) |
 | Frontend Vitest | **102 passed**, 8 files (39.50 s) |
 | Frontend typecheck + production build | exit 0 |
 | Live system tests (against the isolated E2E backend) | **8 passed** (47.87 s) |

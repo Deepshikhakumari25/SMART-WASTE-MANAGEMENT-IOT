@@ -1,0 +1,1 @@
+#IoT #SmartCity #WasteManagement #FastAPI #React #PostgreSQL #MQTT #ESP32 #Wokwi #EmbeddedSystems #FullStack #WebDevelopment #OpenSource #Python #TypeScript #StudentProject #Sustainability #CleanTech #EdgeComputing #Sensors

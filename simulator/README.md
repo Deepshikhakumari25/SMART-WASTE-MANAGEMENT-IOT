@@ -183,7 +183,7 @@ From the repository root:
 backend\.venv\Scripts\python.exe -m pytest tests\simulator -q -p no:cacheprovider
 ```
 
-Last recorded result: **63 passed** (see `docs/testing/test_results.md`).
+Last recorded result: **104 passed** (see `docs/testing/test_results.md`).
 
 ## Notes and limitations
 

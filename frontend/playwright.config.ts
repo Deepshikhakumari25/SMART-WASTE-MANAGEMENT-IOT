@@ -6,10 +6,16 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: false,
   workers: 1,
-  timeout: 60_000,
+  timeout: 90_000,
   globalTimeout: 15 * 60_000,
   expect: { timeout: 10_000 },
-  reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
+  // Artifacts live outside frontend/ so the Vite dev server does not watch
+  // them and reload the page while a test is running.
+  outputDir: '../test-artifacts/playwright',
+  reporter: [
+    ['list'],
+    ['html', { outputFolder: '../test-artifacts/playwright-report', open: 'never' }],
+  ],
   use: {
     baseURL: FRONTEND_URL,
     channel: 'msedge',

@@ -1,0 +1,13 @@
+# Wokwi for VS Code / Wokwi CLI configuration.
+#
+# Build the firmware first (`pio run` in this folder), then start the simulator
+# with the Wokwi VS Code extension ("Wokwi: Start Simulator").
+[wokwi]
+version = 1
+firmware = ".pio/build/esp32dev/firmware.bin"
+elf = ".pio/build/esp32dev/firmware.elf"
+
+# To reach an MQTT broker running on this computer, Wokwi's Private IoT Gateway
+# is required (a paid Wokwi feature). When it is running, uncomment:
+# [net]
+# gateway = "ws://localhost:9011"

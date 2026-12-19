@@ -41,8 +41,8 @@ From the repository root (same thing):
 cd frontend; .\node_modules\.bin\playwright.cmd test
 ```
 
-HTML report: `frontend/playwright-report/index.html` (open after a run).
-Traces and screenshots of failures: `frontend/test-results/`.
+HTML report: `test-artifacts/playwright-report/index.html` (open after a run).
+Traces and screenshots of failures: `test-artifacts/playwright/`.
 
 ## How it is wired
 
@@ -117,7 +117,7 @@ automatically afterwards.
 The existing live system suite (MQTT → backend → REST) also passed against the
 isolated E2E backend: **8 passed**. A console log of the first full run is kept
 in `docs/testing/playwright-run-2026-12-18.log`; the HTML report is regenerated
-in `frontend/playwright-report/` on each run.
+in `test-artifacts/playwright-report/` on each run.
 
 ### Responsive findings
 
