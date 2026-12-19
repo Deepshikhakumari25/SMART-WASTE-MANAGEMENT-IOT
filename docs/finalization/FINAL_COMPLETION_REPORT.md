@@ -54,10 +54,9 @@ chart (`docs/screenshots/wokwi/wokwi-dashboard.png`).
 `wokwi-wifi-connection.png` (720×166), `wokwi-mqtt-connection.png` (720×166),
 `wokwi-mqtt-telemetry.png` (720×166), `band-normal.png`, `band-monitor.png`,
 `band-almost-full.png`, `band-critical.png`, `error-out-of-range.png`,
-`error-no-echo.png`, `wokwi-dashboard.png` (1440×1707).
-Not separately captured: a backend/database screenshot, an active-alert
-close-up and a fill-history close-up (both are visible in the dashboard
-screenshot).
+`error-no-echo.png`, `wokwi-dashboard.png` (1440×1707), `backend-reading.png`
+(genuine API response), `dashboard-reading.png`, `dashboard-active-alert.png`,
+`dashboard-fill-history.png`.
 
 ## 7. Regression test results (fresh)
 | Suite | Result |
